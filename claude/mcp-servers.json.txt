@@ -1,0 +1,53 @@
+{
+  "mcpServers": {
+    "exa": {
+      "type": "http",
+      "url": "https://mcp.exa.ai/mcp"
+    },
+    "parallel": {
+      "type": "http",
+      "url": "https://search.parallel.ai/mcp"
+    },
+    "websearch": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "websearch-mcp"
+      ],
+      "env": {
+        "API_URL": "http://localhost:3001",
+        "MAX_SEARCH_RESULT": "15"
+      }
+    },
+    "arxiv": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "tool",
+        "run",
+        "arxiv-mcp-server",
+        "--storage-path",
+        "/home/gus/.arxiv-mcp-server/papers"
+      ]
+    },
+    "filesystem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/home/gus"
+      ]
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "playwright-mcp",
+      "args": []
+    },
+    "codebase-memory-mcp": {
+      "type": "stdio",
+      "command": "/home/gus/.local/bin/codebase-memory-mcp",
+      "args": []
+    }
+  }
+}

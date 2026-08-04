@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Assets fonte (não versionar binários de origem; ver docs/pipeline-assets.md)
+drive-download-*/
+drive-download-*.zip
+*.7z
+
+# macOS
+.DS_Store
+
+# GLB gerado do carro (tools/convert_car.py)
+generic_car.glb
+
+# Kit da cidade baixado (tools/convert_city.py; docs/pipeline-assets.md)
+cidade/

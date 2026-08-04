@@ -1,0 +1,60 @@
+[project]
+name = "gta-base"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Gabriel Nunes", email = "gnunesmail@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "moderngl>=5.12.0",
+    "moderngl-window>=3.1.1",
+    "numpy>=2.5.1",
+    "pillow>=12.0",
+    "pygame-ce>=2.5.7",
+    "pygltflib>=1.16.5",
+]
+
+[project.scripts]
+gta-base = "gta_base.app.main:run"
+
+[build-system]
+requires = ["uv_build>=0.11.31,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.3.0",
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.16.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not gpu'"
+markers = [
+    "gpu: testes que exigem contexto OpenGL real (fora da suíte padrão)",
+]
+
+[tool.coverage.run]
+source = ["src/gta_base"]
+omit = ["src/gta_base/app/*", "src/gta_base/render/*"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+extend-exclude = [".claude"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["pygltflib", "moderngl", "moderngl_window", "moderngl_window.*", "pygame", "pygame.*"]
+ignore_missing_imports = true
